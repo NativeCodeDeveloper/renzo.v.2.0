@@ -1,0 +1,789 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root,
+html {
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist), -apple-system, system-ui, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), sans-serif;
+  --font-display: var(--font-geist), -apple-system, system-ui, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), sans-serif;
+  --font-body: var(--font-geist), -apple-system, system-ui, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), sans-serif;
+
+  /* Premium Deep Medical Navy Override for 'indigo' */
+  --color-indigo-50: #eff6ff;
+  --color-indigo-100: #dbeafe;
+  --color-indigo-200: #bfdbfe;
+  --color-indigo-300: #93c5fd;
+  --color-indigo-400: #60a5fa;
+  --color-indigo-500: #2563eb;
+  --color-indigo-600: #1e3a8a;
+  /* deep rich navy blue (blue-900) */
+  --color-indigo-700: #172554;
+  /* hover state (blue-950) */
+
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.52 0.18 292);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.46 0 0);
+  --accent: oklch(0.95 0.04 292);
+  --accent-foreground: oklch(0.38 0.18 292);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.91 0 0);
+  --input: oklch(0.91 0 0);
+  --ring: oklch(0.65 0.14 292);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body {
+    @apply overflow-x-hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    font-family: var(--font-body);
+    line-height: 1.65;
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    line-height: 1.06;
+    font-weight: 700;
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal-up {
+  animation: reveal-up 700ms ease-out both;
+}
+
+.animate-reveal-up-delay {
+  animation: reveal-up 900ms ease-out both;
+}
+
+@keyframes float-soft {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.03);
+  }
+}
+
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-8px, 10px, 0) scale(1.02);
+  }
+}
+
+@keyframes shimmer-x {
+  0% {
+    transform: translateX(-130%);
+  }
+
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@property --cortex-input-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes cortex-input-aura-rotate {
+  to {
+    --cortex-input-angle: 360deg;
+  }
+}
+
+.cortex-input-aura::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--cortex-input-angle),
+    transparent 0deg 55deg,
+    rgba(34, 211, 238, 0.72) 82deg,
+    rgba(64, 47, 181, 0.82) 132deg,
+    transparent 174deg 224deg,
+    rgba(207, 48, 170, 0.72) 270deg,
+    rgba(124, 58, 237, 0.82) 316deg,
+    transparent 360deg
+  );
+  filter: drop-shadow(0 0 3px rgba(124, 58, 237, 0.16));
+  opacity: 0.48;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: cortex-input-aura-rotate 8s linear infinite;
+  transition: opacity 300ms ease, filter 300ms ease;
+}
+
+.cortex-input-aura:hover::before {
+  opacity: 0.62;
+}
+
+.cortex-input-aura:focus-within::before {
+  opacity: 0.9;
+  filter: drop-shadow(0 0 4px rgba(124, 58, 237, 0.24));
+  animation-duration: 3.6s;
+}
+
+.cortex-input-aura.is-thinking::before {
+  opacity: 0.82;
+  filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.24));
+  animation-duration: 2.8s;
+}
+
+@keyframes cortex-heartbeat-draw {
+  0% {
+    stroke-dashoffset: 260;
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: -260;
+    opacity: 1;
+  }
+}
+
+.cortex-heartbeat-line {
+  stroke: #22d3ee;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 2 258;
+  stroke-dashoffset: 260;
+  filter:
+    drop-shadow(0 0 4px rgba(34, 211, 238, 1))
+    drop-shadow(0 0 12px rgba(34, 211, 238, 0.72));
+  animation: cortex-heartbeat-draw 4.6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.cortex-heartbeat-trail {
+  stroke: rgba(34, 211, 238, 0.72);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 82 178;
+  stroke-dashoffset: 260;
+  filter:
+    drop-shadow(0 0 3px rgba(34, 211, 238, 0.62))
+    drop-shadow(0 0 9px rgba(34, 211, 238, 0.28));
+  animation: cortex-heartbeat-draw 4.6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+@keyframes cortex-synapse-flicker {
+  0%,
+  100% {
+    opacity: 0.34;
+    filter: drop-shadow(0 0 2px rgba(34, 211, 238, 0.28));
+  }
+
+  42% {
+    opacity: 1;
+    filter:
+      drop-shadow(0 0 3px rgba(34, 211, 238, 0.82))
+      drop-shadow(0 0 9px rgba(34, 211, 238, 0.36));
+  }
+}
+
+.cortex-synapse-word {
+  fill: #a5f3fc;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  animation: cortex-synapse-flicker 3.5s ease-in-out infinite;
+}
+
+/* MICRO ANIMATIONS FOR MINIMALIST ICONS */
+@keyframes icon-beat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(1.15);
+  }
+
+  50% {
+    transform: scale(1);
+  }
+
+  75% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes icon-swing {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-8deg);
+  }
+
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes icon-bounce-slow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes icon-spin-pulse {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1.1);
+  }
+
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.animate-icon-beat {
+  animation: icon-beat 2s ease-in-out infinite;
+}
+
+.animate-icon-swing {
+  animation: icon-swing 3s ease-in-out infinite;
+}
+
+.animate-icon-bounce-slow {
+  animation: icon-bounce-slow 4s ease-in-out infinite;
+}
+
+.animate-icon-spin-pulse {
+  animation: icon-spin-pulse 5s linear infinite;
+}
+
+.animate-float-soft {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+.animate-shimmer-x {
+  animation: shimmer-x 3.2s linear infinite;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(26px);
+  transition-property: opacity, transform;
+  transition-duration: 700ms;
+  transition-timing-function: ease-out;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Tutorial guiado (driver.js) ─────────────────────────────────────────── */
+
+/* Los modales viven en z-50, muy por debajo de la capa oscura que driver.js pone
+   sobre la pagina. Cuando un paso del tour apunta a un campo que esta dentro de un
+   modal, ese campo quedaba tapado por la capa. Con el tour activo el modal sube por
+   encima de la capa, pero siempre por debajo del popover (z-index 1000000000), para
+   que las instrucciones sigan visibles sobre el formulario. */
+/* driver.js mide la posicion del recuadro apenas desplaza la pagina; con scroll
+   suave todavia se esta moviendo y el popover queda mal puesto. */
+html:has(body.driver-active) {
+    scroll-behavior: auto !important;
+}
+
+body.driver-active [data-tour-modal] {
+    z-index: 999999990;
+}
+
+@keyframes ac-tour-pop-in {
+  from { opacity: 0; transform: scale(0.97) translateY(2px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.driver-popover.ac-tour-popover {
+  --ac-tour-aviso-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5'/%3E%3Cpath d='M12 16.5h.01'/%3E%3C/svg%3E");
+  font-family: var(--font-geist), var(--font-inter), system-ui, sans-serif;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.35), 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+  padding: 18px;
+  max-width: 340px;
+  animation: ac-tour-pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+.ac-tour-popover .ac-tour-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #F3F0FF;
+  border: 1px solid #E5DEFF;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #4C1D95;
+}
+
+.ac-tour-popover .ac-tour-callout strong {
+  font-weight: 800;
+}
+
+/* Aviso de "este paso todavía no se completó". Va oculto dentro de la
+   descripción del paso y se enciende con .ac-tour-alerta en el popover (ver
+   TourContext): driver.js rehace el popover en cada refresh y un nodo inyectado
+   a mano no sobreviviría al primer scroll.
+   Tratamiento oscuro a propósito: el callout informativo de arriba es violeta
+   claro, y si el aviso usara el mismo tono se leería como "más información" en
+   vez de "falta algo". Negro sólido, sin gradiente ni decoración. */
+.ac-tour-popover .ac-tour-aviso {
+  display: none;
+}
+
+/* Con el aviso encendido, el callout informativo se retira: dice casi lo mismo
+   ("si falta un dato, corrige y vuelve a presionar"), y repetirlo alarga el
+   popover y diluye el mensaje que sí importa en ese momento. */
+.ac-tour-popover.ac-tour-alerta .ac-tour-callout {
+  display: none;
+}
+
+.ac-tour-popover.ac-tour-alerta .ac-tour-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  animation: ac-tour-aviso-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ac-tour-popover.ac-tour-alerta .ac-tour-aviso::before {
+  content: "";
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  background-color: #ffffff;
+  -webkit-mask: var(--ac-tour-aviso-icono) center / contain no-repeat;
+  mask: var(--ac-tour-aviso-icono) center / contain no-repeat;
+}
+
+.ac-tour-popover .ac-tour-aviso strong {
+  font-weight: 800;
+}
+
+@keyframes ac-tour-aviso-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ac-tour-popover .driver-popover-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ac-tour-popover .ac-tour-icon-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  background: #6E56CF;
+  color: #ffffff;
+}
+
+.ac-tour-popover .ac-tour-icon-badge svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ac-tour-popover .driver-popover-description {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #475569;
+  margin-top: 8px;
+}
+
+.ac-tour-popover .ac-tour-progress {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6E56CF;
+  background: #F3F0FF;
+  border-radius: 999px;
+  padding: 3px 8px;
+  margin-bottom: 6px;
+}
+
+.ac-tour-popover .ac-tour-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.ac-tour-popover .ac-tour-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ac-tour-popover .ac-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  transition: all 0.15s ease;
+}
+
+.ac-tour-popover .ac-dot--done {
+  background: #C4B5FD;
+}
+
+.ac-tour-popover .ac-dot--active {
+  width: 14px;
+  background: #6E56CF;
+}
+
+.ac-tour-popover .ac-tour-group-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.ac-tour-popover .ac-tour-text {
+  margin: 0;
+}
+
+.ac-tour-popover .ac-tour-link {
+  color: #6E56CF;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ac-tour-popover .driver-popover-footer {
+  margin-top: 14px;
+}
+
+.ac-tour-popover .driver-popover-navigation-btns {
+  gap: 8px;
+}
+
+.ac-tour-popover .driver-popover-navigation-btns button + button {
+  margin-left: 0;
+}
+
+.ac-tour-popover .driver-popover-footer button {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 7px 14px;
+  text-shadow: none;
+  border: 1px solid transparent;
+  transition: transform 120ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ac-tour-popover .driver-popover-footer button:active {
+  transform: scale(0.96);
+}
+
+.ac-tour-popover .driver-popover-next-btn,
+.ac-tour-popover .driver-popover-next-btn:hover {
+  background: #6E56CF;
+  color: #ffffff;
+  box-shadow: 0 8px 16px -8px rgba(110, 86, 207, 0.55);
+}
+
+/* En los pasos interactivos "Atrás" es el único botón de navegación: es la vía
+   para volver a los campos y corregir cuando la acción no se pudo completar. Con
+   el gris claro anterior se perdía contra el fondo blanco del popover justo
+   cuando más falta hace verlo. */
+/* Se apunta con `.driver-popover-footer button.driver-popover-prev-btn` a
+   propósito: la regla común de más arriba (`.ac-tour-popover
+   .driver-popover-footer button`) fija `border: 1px solid transparent` y, por
+   especificidad, le ganaba a un selector más corto — por eso "Atrás" se veía
+   sin borde, flotando como texto suelto sobre el blanco del popover. */
+.ac-tour-popover .driver-popover-footer button.driver-popover-prev-btn,
+.ac-tour-popover .driver-popover-footer button.driver-popover-prev-btn:hover {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+
+/* "Omitir" es la acción de MENOR jerarquía del footer: salta el paso sin
+   hacerlo. Antes se pintaba en ámbar (`!bg-amber-50 !text-amber-800` desde el
+   JS) y terminaba siendo el botón más llamativo del popover — el ámbar lee como
+   advertencia y competía con "Siguiente", que es la acción que el tour quiere
+   que se presione. Acá baja a un tratamiento terciario neutro: gris plano, sin
+   borde ni sombra, etiqueta en gris medio que solo se oscurece al pasar el
+   mouse. Así la jerarquía queda Siguiente (sólido) > Atrás (outline) > Omitir
+   (silencioso). */
+/* Mismo motivo que en "Atrás" para apuntar con
+   `.driver-popover-footer button.ac-tour-omitir-btn`: la regla común de más
+   arriba (`.ac-tour-popover .driver-popover-footer button`) fija `border` y
+   `font-weight`, y por especificidad le gana a un selector más corto. */
+.ac-tour-popover .driver-popover-footer button.ac-tour-omitir-btn {
+  background: #f5f5f7;
+  color: #6e6e73;
+  border: 1px solid transparent;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.ac-tour-popover .driver-popover-footer button.ac-tour-omitir-btn:hover {
+  background: #ebebed;
+  color: #1d1d1f;
+}
+
+/* `box-shadow` en vez de `outline` para el foco: el popover recorta con
+   `border-radius` y un outline cuadrado se ve fuera de sitio en un botón de
+   10px de radio. */
+.ac-tour-popover .driver-popover-footer button.ac-tour-omitir-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(10, 10, 11, 0.16);
+}
+
+.ac-tour-popover .driver-popover-close-btn {
+  color: #94a3b8;
+  font-size: 16px;
+}
+
+.ac-tour-popover .driver-popover-arrow {
+  border-color: #ffffff;
+}
+
+/* Pila de fuente de sistema de Apple (San Francisco). SF Pro no se puede
+   distribuir como webfont con licencia libre — esta es la forma estándar de
+   mostrar la San Francisco real en macOS/iOS/Safari (-apple-system,
+   BlinkMacSystemFont la resuelven al SF del sistema); en otras plataformas
+   cae a la fuente de sistema equivalente (Segoe UI en Windows, Roboto en
+   Android/Chrome OS). Se aplica solo al layout público, no al dashboard. */
+/* El selector * es necesario: globals.css define font-family directo en
+   h1-h6 (var(--font-display), que resuelve a Geist primero) y en body
+   (var(--font-body)) — esas reglas de elemento ganan por sobre la herencia
+   normal de esta clase en un ancestro, así que hay que igualar su alcance
+   apuntando también a los descendientes (títulos incluidos). */
+.font-system-apple,
+.font-system-apple * {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.driver-active-element {
+  border-radius: 12px;
+}
