@@ -500,7 +500,10 @@ const DASHBOARD_NAV_SECTIONS = [
     items: [
       { label: "Datos de la Página Web", href: "/dashboard/datosEmpresa", icon: "settings" },
       { label: "Pasarela de Pago", href: "/dashboard/pasarelaPago", icon: "budget" },
-      { label: "Banners de Portada", href: "/dashboard/portadaEdit", icon: "monitor" },
+      // Oculto en el sitio del Dr. Renzo Tais: su portada es fija (video + foto) y el carrusel
+      // de procedimientos se alimenta de "Tratamientos Destacados". La página
+      // /dashboard/portadaEdit y sus permisos siguen existiendo; basta descomentar esta línea.
+      // { label: "Banners de Portada", href: "/dashboard/portadaEdit", icon: "monitor" },
       { label: "Tratamientos Destacados", href: "/dashboard/publicacionesTituloDescripcion", icon: "image" },
       { label: "Publicaciones Web", href: "/dashboard/publicaciones", icon: "layout" },
       { label: "Testimonios", href: "/dashboard/testimonios", icon: "image" },
@@ -543,7 +546,7 @@ const DASHBOARD_ROLE_DETAILS = {
       "Emitir recetas médicas y solicitudes de exámenes.",
       "Crear presupuestos y administrar tratamientos y categorías.",
       "Configurar profesionales, agendas, servicios, tarifas y exámenes clínicos.",
-      "Administrar datos del sitio, banners, tratamientos destacados y publicaciones.",
+      "Administrar datos del sitio, tratamientos destacados y publicaciones.",
     ],
     restrictions: [
       "No puede crear usuarios ni asignar perfiles.",
@@ -657,7 +660,7 @@ const DASHBOARD_ROLE_DETAILS = {
       "Crear, revisar y editar fichas clínicas.",
       "Crear presupuestos y administrar plantillas de fichas.",
       "Configurar profesionales, servicios y tarifas.",
-      "Administrar datos del sitio, banners y publicaciones.",
+      "Administrar datos del sitio y publicaciones.",
     ],
     restrictions: [
       "No emite recetas médicas, receta de lentes ni solicitudes de exámenes.",
@@ -675,7 +678,7 @@ const DASHBOARD_ROLE_DETAILS = {
       "Crear, revisar y editar fichas clínicas.",
       "Administrar tratamientos disponibles y categorías.",
       "Configurar profesionales, servicios y tarifas.",
-      "Administrar datos del sitio, banners y publicaciones.",
+      "Administrar datos del sitio y publicaciones.",
     ],
     restrictions: [
       "No emite recetas, receta de lentes ni solicitudes de exámenes.",
@@ -693,7 +696,7 @@ const DASHBOARD_ROLE_DETAILS = {
       "Crear, revisar y editar fichas clínicas.",
       "Emitir recetas médicas y solicitudes de exámenes.",
       "Configurar profesionales, servicios, tarifas y exámenes clínicos.",
-      "Administrar datos del sitio, banners y publicaciones.",
+      "Administrar datos del sitio y publicaciones.",
     ],
     restrictions: [
       "No accede a odontograma ni receta de lentes.",
@@ -712,7 +715,7 @@ const DASHBOARD_ROLE_DETAILS = {
       "Emitir recetas médicas y solicitudes de exámenes.",
       "Trabajar con odontogramas y presupuestos.",
       "Administrar tratamientos, categorías, profesionales, servicios y tarifas.",
-      "Administrar datos del sitio, banners y publicaciones.",
+      "Administrar datos del sitio y publicaciones.",
     ],
     restrictions: [
       "No emite receta de lentes.",
@@ -730,7 +733,7 @@ const DASHBOARD_ROLE_DETAILS = {
       "Crear, revisar y editar fichas clínicas.",
       "Emitir recetas médicas, receta de lentes y solicitudes de exámenes.",
       "Configurar profesionales, servicios y tarifas.",
-      "Administrar datos del sitio, banners y publicaciones.",
+      "Administrar datos del sitio y publicaciones.",
     ],
     restrictions: [
       "No accede a odontograma.",
@@ -762,7 +765,7 @@ const DASHBOARD_ROLE_DETAILS = {
       "Configurar profesionales, servicios, tarifas y exámenes clínicos.",
       "Administrar plantillas y campos de fichas.",
       "Administrar tratamientos, categorías y subcategorías.",
-      "Administrar datos del sitio, banners y publicaciones.",
+      "Administrar datos del sitio y publicaciones.",
     ],
     restrictions: [
       "No accede al panel principal ni a la agenda.",

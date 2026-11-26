@@ -12,6 +12,7 @@ const navItems = [
   { titulo: "Inicio", href: "/#inicio" },
   { titulo: "Doctor", href: "/#doctor" },
   { titulo: "Procedimientos", href: "/#procedimientos" },
+  { titulo: "Publicaciones", href: "/#publicaciones" },
   { titulo: "Testimonios", href: "/#testimonios" },
   { titulo: "Ultraformer", href: "/#ultraformer" },
   { titulo: "Contacto", href: "/#footer" },
@@ -36,8 +37,8 @@ export default function NavbarRenzo() {
           </div>
         </Link>
 
-        <nav className="hidden lg:block" aria-label="Navegación principal">
-          <ul className="flex items-center gap-6 xl:gap-8">
+        <nav className="hidden xl:block" aria-label="Navegación principal">
+          <ul className="flex items-center gap-6">
             {navItems.map((item, index) => (
               <li key={item.titulo} className="relative shrink-0">
                 <Link
@@ -68,7 +69,7 @@ export default function NavbarRenzo() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 xl:hidden"
             aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={mobileOpen}
           >
@@ -79,7 +80,7 @@ export default function NavbarRenzo() {
 
       <div
         className={[
-          "overflow-hidden border-t border-slate-200 bg-white lg:hidden",
+          "overflow-hidden border-t border-slate-200 bg-white xl:hidden",
           mobileOpen ? "max-h-[480px] opacity-100" : "max-h-0 opacity-0",
           "transition-all duration-300",
         ].join(" ")}

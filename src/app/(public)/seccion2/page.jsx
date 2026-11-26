@@ -16,15 +16,20 @@ export default function Seccion2() {
   useEffect(() => {
     async function cargarCards() {
       try {
-        const res = await fetch(`${API}/carruselPortada/seleccionarCarruselPortada`, {
+        const res = await fetch(`${API}/publicacionesTituloDetalle/seleccionarPublicacionesTituloDetalle`, {
           method: "GET",
           headers: { Accept: "application/json" },
           cache: "no-store",
         });
         const data = res.ok ? await res.json() : [];
-        setDataPublicaciones(Array.isArray(data) ? data : []);
+        // Solo los tratamientos activos (los desactivados en el dashboard no se publican).
+        setDataPublicaciones(
+          (Array.isArray(data) ? data : []).filter(
+            (t) => t.publicacionesTituloDescripcion_estado == null || Number(t.publicacionesTituloDescripcion_estado) === 1,
+          ),
+        );
       } catch (error) {
-        console.error("Error cargando el carrusel de procedimientos", error);
+        console.error("Error cargando los tratamientos destacados", error);
         setDataPublicaciones([]);
       } finally {
         setCargando(false);
@@ -33,6 +38,7 @@ export default function Seccion2() {
     cargarCards();
   }, []);
 
+  // Las imágenes se recortan en el dashboard a 4:5 (SECCION2_CARD_ASPECT), por eso la tarjeta usa ese formato.
   // Los puntos siguen al slide visible (en el sitio anterior quedaban fijos en el primero).
   useEffect(() => {
     if (!api) return;
@@ -69,7 +75,7 @@ export default function Seccion2() {
                 {[1, 2, 3].map((n) => (
                   <div
                     key={n}
-                    className={`aspect-square animate-pulse rounded-3xl bg-slate-100 ${n > 1 ? "hidden md:block" : ""} ${n > 2 ? "md:hidden xl:block" : ""}`}
+                    className={`aspect-[4/5] animate-pulse rounded-3xl bg-slate-100 ${n > 1 ? "hidden md:block" : ""} ${n > 2 ? "md:hidden xl:block" : ""}`}
                   />
                 ))}
               </div>
@@ -79,24 +85,24 @@ export default function Seccion2() {
                   <CarouselContent className="-ml-5">
                     {dataPublicaciones.map((card, index) => (
                       <CarouselItem
-                        key={card.id_publicacionesPortada ?? `${card.tituloPortadaCarrusel}-${index}`}
+                        key={card.id_publicacionesTituloDescripcion ?? `${card.publicacionesTitulo}-${index}`}
                         className="basis-full pl-5 md:basis-1/2 xl:basis-1/3"
                       >
                         <article className="h-full overflow-hidden rounded-3xl border border-slate-200 bg-[#f8fafc]">
-                          <div className="relative aspect-square overflow-hidden bg-slate-100">
-                            {card.imagenPortada ? (
+                          <div className="relative aspect-[4/5] overflow-hidden bg-slate-100">
+                            {card.publicacionesTituloDescripcionImagen ? (
                               <img
-                                src={cfImageUrl(card.imagenPortada, "card")}
-                                alt={card.tituloPortadaCarrusel || "Procedimiento"}
+                                src={cfImageUrl(card.publicacionesTituloDescripcionImagen, "card")}
+                                alt={card.publicacionesTitulo || "Tratamiento"}
                                 loading="lazy"
                                 className="absolute inset-0 h-full w-full object-cover"
                               />
                             ) : null}
                           </div>
                           <div className="p-6 sm:p-7">
-                            <h3 className="text-xl leading-tight text-slate-900">{card.tituloPortadaCarrusel}</h3>
+                            <h3 className="text-xl leading-tight text-slate-900">{card.publicacionesTitulo}</h3>
                             <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                              {card.descripcionPublicacionesPortada}
+                              {card.publicacionesDescripcion}
                             </p>
                           </div>
                         </article>
