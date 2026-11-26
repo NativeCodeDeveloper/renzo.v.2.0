@@ -503,6 +503,36 @@ export default function CalendarioMensualHoras() {
         router.push(`/formularioReservaProfesional/${id_profesional}`);
     }
 
+    /**
+     * Horarios que se ofrecen al paciente: los generados para el día menos los
+     * que el backend marcó como tomados, los que tienen un pago en curso y, si
+     * el día es hoy, los que ya pasaron. Son los mismos filtros que aplicaba la
+     * lista anterior; se calculan una vez para que la grilla y el mensaje de
+     * "sin horarios" no puedan contradecirse.
+     */
+    const slotsDisponibles = attentionSlots.filter(s => {
+        if (blockedHours.has(s.start)) return false;
+        if (pagoEnCursoSlots.has(s.start)) return false; // Pago en curso
+        // Ocultar horas pasadas si es hoy
+        if (fechaSeleccionada) {
+            // fecha-ok: `fechaSeleccionada` ya es un Date del calendario, aqui solo se clona.
+            const hoy = new Date(); const dia = new Date(fechaSeleccionada);
+            hoy.setHours(0,0,0,0); dia.setHours(0,0,0,0);
+            if (dia.getTime() === hoy.getTime()) {
+                const ahora = new Date();
+                if (toMinutes(s.start) < ahora.getHours() * 60 + ahora.getMinutes()) return false;
+            }
+        }
+        return true;
+    });
+
+    // Misma agrupación que la reserva de la plataforma universal (claves "HH:MM" se comparan como texto).
+    const gruposHorarios = [
+        { titulo: "Mañana", lista: slotsDisponibles.filter(s => s.start < "12:00") },
+        { titulo: "Tarde",  lista: slotsDisponibles.filter(s => s.start >= "12:00" && s.start < "18:00") },
+        { titulo: "Noche",  lista: slotsDisponibles.filter(s => s.start >= "18:00") },
+    ].filter(g => g.lista.length > 0);
+
     /* ══════════════════════════════════════════
        DATOS PARA EL GRID DEL CALENDARIO
     ══════════════════════════════════════════ */
@@ -739,53 +769,54 @@ export default function CalendarioMensualHoras() {
                                     </div>
                                 </div>
 
-                                <div className="mt-3 space-y-2 max-h-96 overflow-y-auto pr-1 rounded-xl bg-slate-900/[0.02] p-2 ring-1 ring-slate-900/5">
-                                    {attentionSlots
-                                        .filter(s => {
-                                            if (blockedHours.has(s.start)) return false;
-                                            if (pagoEnCursoSlots.has(s.start)) return false; // Pago en curso
-                                            // Ocultar horas pasadas si es hoy
-                                            if (fechaSeleccionada) {
-                                                // fecha-ok: `fechaSeleccionada` ya es un Date del calendario, aqui solo se clona.
-                                                const hoy = new Date(); const dia = new Date(fechaSeleccionada);
-                                                hoy.setHours(0,0,0,0); dia.setHours(0,0,0,0);
-                                                if (dia.getTime() === hoy.getTime()) {
-                                                    const ahora = new Date();
-                                                    if (toMinutes(s.start) < ahora.getHours() * 60 + ahora.getMinutes()) return false;
-                                                }
-                                            }
-                                            return true;
-                                        })
-                                        .map(s => {
-                                            const sel = horaInicio === s.start;
-                                            return (
-                                                <div key={s.start}
-                                                    className={"flex items-center justify-between rounded-xl border p-3 shadow-sm transition " +
-                                                        (sel ? "bg-green-50 border-green-300" : "bg-white border-slate-200")}>
-                                                    <div>
-                                                        {/* Muestra el nombre del servicio en cada slot */}
-                                                        <div className="text-sm font-medium text-slate-800">{servicioActivo.nombreServicio}</div>
-                                                        <div className="text-xs text-slate-500">{s.start} – {s.end}</div>
-                                                    </div>
-                                                    <button
-                                                        onClick={() => seleccionarHora(s.start)}
-                                                        className={"px-3 py-1 rounded-lg font-semibold shadow-sm transition active:scale-[0.98] " +
-                                                            (sel ? "bg-green-600 text-white" : "bg-slate-900 text-white hover:bg-slate-800")}
-                                                    >
-                                                        {sel ? "Seleccionada" : "Seleccionar"}
-                                                    </button>
-                                                </div>
-                                            );
-                                        })}
+                                <p className="mt-1 text-[13px] text-slate-500" aria-live="polite">
+                                    {(() => {
+                                        const t = fechaSeleccionada.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" });
+                                        return t.charAt(0).toUpperCase() + t.slice(1);
+                                    })()}
+                                    {servicioActivo?.nombreServicio ? ` · ${servicioActivo.nombreServicio}` : ""}
+                                </p>
 
-                                    {/* Sin horarios disponibles */}
-                                    {!checkingBlocked && attentionSlots.filter(s => !blockedHours.has(s.start) && !pagoEnCursoSlots.has(s.start)).length === 0 && (
-                                        <div className="text-center py-8 text-red-500">
-                                            <p className="text-sm">No hay horarios disponibles para esta fecha</p>
-                                            <p className="text-xs mt-1">Por favor selecciona otra fecha</p>
-                                        </div>
-                                    )}
-                                </div>
+                                {slotsDisponibles.length > 0 && (
+                                    <div className="mt-4 space-y-5">
+                                        {gruposHorarios.map(g => (
+                                            <div key={g.titulo} role="group" aria-label={`Horarios de la ${g.titulo.toLowerCase()}`}>
+                                                <h4 className="mb-2.5 text-[13px] font-medium text-slate-500">{g.titulo}</h4>
+                                                <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                                                    {g.lista.map(s => {
+                                                        const sel = horaInicio === s.start;
+                                                        return (
+                                                            <button
+                                                                key={s.start}
+                                                                type="button"
+                                                                disabled={checkingBlocked}
+                                                                onClick={() => seleccionarHora(s.start)}
+                                                                aria-pressed={sel}
+                                                                aria-label={`${s.start} a ${s.end}`}
+                                                                className={"h-11 rounded-xl text-[15px] font-medium tabular-nums transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 " +
+                                                                    (sel
+                                                                        ? "bg-slate-900 text-white"
+                                                                        : checkingBlocked
+                                                                            ? "animate-pulse bg-slate-100 text-slate-400"
+                                                                            : "bg-white text-slate-800 shadow-[inset_0_0_0_1px_rgb(226,232,240)] hover:text-slate-950 hover:shadow-[inset_0_0_0_1px_rgb(15,23,42)]")}
+                                                            >
+                                                                {s.start}
+                                                            </button>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+
+                                {/* Sin horarios disponibles */}
+                                {!checkingBlocked && slotsDisponibles.length === 0 && (
+                                    <div className="mt-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 py-8 text-center">
+                                        <p className="text-sm font-medium text-slate-700">No hay horarios disponibles para esta fecha</p>
+                                        <p className="mt-1 text-xs text-slate-500">Por favor selecciona otra fecha</p>
+                                    </div>
+                                )}
                             </div>
                         )}
                     </div>

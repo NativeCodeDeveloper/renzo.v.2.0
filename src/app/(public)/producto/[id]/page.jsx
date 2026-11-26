@@ -358,12 +358,11 @@ return (
                                     Agregar al carrito
                                 </button>
 
-                                <Link href="/catalogo">
-                                    <button
-                                        className="inline-flex w-full sm:w-auto sm:flex-1 min-h-12 items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold text-slate-900 bg-white border border-slate-200 hover:bg-slate-50 active:bg-slate-100 shadow-sm transition"
-                                    >
-                                        Volver a Catalogo
-                                    </button>
+                                <Link
+                                    href="/servicios"
+                                    className="inline-flex w-full sm:w-auto sm:flex-1 min-h-12 items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold text-slate-900 bg-white border border-slate-200 hover:bg-slate-50 active:bg-slate-100 shadow-sm transition"
+                                >
+                                    Ver servicios
                                 </Link>
                             </div>
 

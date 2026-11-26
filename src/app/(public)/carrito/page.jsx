@@ -3,6 +3,7 @@ import {useState, useEffect} from "react";
 import {useCarritoGlobal} from "@/ContextosGlobales/CarritoContext";
 import {useObjetosPagosGlobales} from "@/ContextosGlobales/ObjetoPagarContext";
 import Link from "next/link";
+import { RUTA_AGENDAR } from "@/Componentes/NavbarRenzo";
 import {toast} from "react-hot-toast";
 import {ShadcnButton} from "@/Componentes/shadcnButton";
 import {
@@ -252,22 +253,20 @@ export default function Carrito() {
                     </div>
                 </div>
 
-                {/* Botón Ir a pagar (se mantiene visible en ambos tamaños) */}
+                {/* Acciones: la tienda con pago en línea no se migró; el siguiente paso es agendar. */}
                 <div className="mt-6 flex gap-3 ">
-                    <Link href="/formularioPago">
-                        <button
-                            className="p-2 w-44 rounded-xl font-semibold bg-slate-900 text-white transition-colors hover:bg-slate-800"
-                        >
-                            Ir a Pagar
-                        </button>
+                    <Link
+                        href={RUTA_AGENDAR}
+                        className="inline-flex w-44 items-center justify-center rounded-xl bg-slate-900 p-2 font-semibold text-white transition-colors hover:bg-slate-800"
+                    >
+                        Agendar evaluación
                     </Link>
 
-                    <Link href="/catalogo">
-                        <button
-                            className="p-2 w-44 rounded-xl font-semibold bg-white border border-slate-200 text-slate-900 transition-colors hover:bg-slate-50"
-                        >
-                            Volver a Catalogo
-                        </button>
+                    <Link
+                        href="/"
+                        className="inline-flex w-44 items-center justify-center rounded-xl border border-slate-200 bg-white p-2 font-semibold text-slate-900 transition-colors hover:bg-slate-50"
+                    >
+                        Volver al inicio
                     </Link>
 
 

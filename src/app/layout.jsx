@@ -3,7 +3,7 @@ import { AnimatedLayout } from "@/Componentes/AnimatedLayout";
 import AgendaProvider from "@/ContextosGlobales/AgendaContext";
 import OverlaySinConexion from "@/Componentes/OverlaySinConexion";
 import CargaGlobal from "@/Componentes/CargaGlobal";
-import { Geist, Geist_Mono, Inter, Outfit, Lora } from "next/font/google";
+import { Geist, Geist_Mono, Inter, Outfit, Lora, Manrope, Cormorant_Garamond } from "next/font/google";
 import Script from "next/script";
 
 const geist = Geist({
@@ -36,32 +36,42 @@ const lora = Lora({
   style: ["normal", "italic"],
 });
 
-export const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://agendaclinica.cl");
-const metadataImage = "/Copia%20de%20logoagendaclinica.png";
+// Tipografías del sitio público del Dr. Renzo Tais (ver .sitio-renzo en globals.css).
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cormorant",
+});
+
+export const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.drtais.com");
 
 export const metadata = {
   title: {
-    default: "Agenda Clínica | Sistema de Agendamiento Médico Online",
-    template: "%s | Agenda Clínica",
+    default: "Dr. Renzo Tais | Medicina Estética Regenerativa y No Invasiva",
+    template: "%s | Dr. Renzo Tais",
   },
   description:
-    "Agenda tu hora médica de forma rápida y sencilla. Plataforma de agendamiento clínico online para profesionales de la salud. Reserva tu cita en segundos.",
+    "Sitio oficial del Dr. Renzo Tais. Medicina estética regenerativa y no invasiva con enfoque personalizado, tecnología avanzada y resultados naturales.",
   keywords: [
-    "agenda clínica",
-    "agendar hora médica",
-    "reserva de hora online",
-    "citas médicas online",
-    "agendamiento clínico",
-    "agenda profesional salud",
-    "reservar cita médica",
-    "sistema de agendamiento",
-    "atención clínica",
-    "agenda online médica",
-    "hora médica online",
-    "plataforma salud",
+    "Dr. Renzo Tais",
+    "medicina estética regenerativa",
+    "medicina estética",
+    "tratamientos no invasivos",
+    "rejuvenecimiento facial",
+    "contorno corporal",
+    "ultraformer",
+    "scizer",
+    "emsculpt neo",
+    "volnewmer",
+    "láser co2",
   ],
-  authors: [{ name: "Agenda Clínica", url: metadataBase.href }],
-  publisher: "Agenda Clínica",
+  authors: [{ name: "Dr. Renzo Tais", url: metadataBase.href }],
+  publisher: "Dr. Renzo Tais",
   robots: {
     index: true,
     follow: true,
@@ -73,30 +83,21 @@ export const metadata = {
     canonical: metadataBase.href,
   },
   // Favicon/apple-touch-icon: se resuelven solos por convención de archivo
-  // (src/app/icon.png, src/app/apple-icon.png, src/app/favicon.ico) — Next.js
-  // genera los <link> correctos automáticamente, no hace falta declararlos acá.
+  // (src/app/icon.png, src/app/apple-icon.png, src/app/favicon.ico).
   openGraph: {
-    title: "Agenda Clínica | Sistema de Agendamiento Médico Online",
+    title: "Dr. Renzo Tais | Medicina Estética Regenerativa y No Invasiva",
     description:
-      "Agenda tu hora médica de forma rápida y sencilla. Plataforma de agendamiento clínico online para profesionales de la salud.",
+      "Atención médica personalizada en medicina estética regenerativa facial y corporal.",
     url: metadataBase.href,
-    siteName: "Agenda Clínica",
+    siteName: "Dr. Renzo Tais",
     locale: "es_CL",
     type: "website",
-    images: [
-      {
-        url: metadataImage,
-        width: 1536,
-        height: 1024,
-        alt: "Agenda Clínica - Sistema de Agendamiento Médico Online",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Agenda Clínica | Agendamiento Médico Online",
-    description: "Reserva tu hora médica en segundos. Plataforma de agendamiento clínico online.",
-    images: [metadataImage],
+    title: "Dr. Renzo Tais | Medicina Estética Regenerativa",
+    description:
+      "Sitio oficial con información de procedimientos, evaluación y contacto.",
   },
 };
 
@@ -104,9 +105,22 @@ export default function RootLayout({ children }) {
     return (
         <html
             lang="es"
-            className={`${geist.variable} ${geistMono.variable} ${inter.variable} ${outfit.variable} ${lora.variable}`}
+            className={`${geist.variable} ${geistMono.variable} ${inter.variable} ${outfit.variable} ${lora.variable} ${manrope.variable} ${cormorant.variable}`}
         >
       <head>
+        {/* Etiqueta de conversión de Google Ads del sitio en producción. */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18165859241"
+          strategy="afterInteractive"
+        />
+        <Script id="google-ads-gtag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-18165859241');
+          `}
+        </Script>
         {process.env.NODE_ENV === "development" && (
           <Script
             src="//unpkg.com/react-grab/dist/index.global.js"

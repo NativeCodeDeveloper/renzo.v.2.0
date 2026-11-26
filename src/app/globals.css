@@ -787,3 +787,22 @@ body.driver-active [data-tour-modal] {
 .driver-active-element {
   border-radius: 12px;
 }
+
+/* Sitio público del Dr. Renzo Tais: Manrope en todo el árbol y la escala de
+   títulos del sitio original. Va en @layer base para que las utilidades de
+   Tailwind (p. ej. [font-family:var(--font-cormorant)] del h1 de portada)
+   sigan pudiendo sobrescribirla; fuera de una capa ganaría siempre. */
+@layer base {
+  .sitio-renzo {
+    font-family: var(--font-manrope), sans-serif;
+    line-height: 1.6;
+    letter-spacing: normal;
+  }
+
+  .sitio-renzo :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-manrope), sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    font-weight: 700;
+  }
+}

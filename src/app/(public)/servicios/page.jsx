@@ -1,135 +1,190 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { Fingerprint, Hexagon, Component } from "lucide-react";
-import RevealOnScroll from "@/Componentes/RevealOnScroll";
+import { RUTA_AGENDAR } from "@/Componentes/NavbarRenzo";
+import { useContactoClinica } from "@/hooks/useContactoClinica";
 
-const tratamientos = [
+const serviceBlocks = [
   {
-    title: "Terapia GLP-1",
-    subtitle: "Regulación Metabólica Dúo",
-    description: "Mediante análogos de GLP-1 (Semaglutida/Tirzepatida) regulamos directamente los centros de saciedad anatómicos, controlando el hambre fisiológico y optimizando el vaciado gástrico para una adherencia perfecta al programa.",
-    icon: Component,
-    colorClass: "bg-slate-100 text-slate-700",
-    linkInfo: "/programa"
+    id: "01",
+    title: "Servicio 01",
+    subtitle: "Contorno corporal regenerativo y no invasivo",
+    description:
+      "Protocolo orientado a reducción de grasa localizada, reafirmación y tonificación con tecnologías de última generación.",
+    procedures: [
+      {
+        name: "Scizer",
+        detail:
+          "Ultrasonido macrofocalizado por escaneo (MFSU) que actúa en tejido adiposo profundo para reducción de grasa localizada.",
+      },
+      {
+        name: "Emsculpt Neo",
+        detail:
+          "Estimulación muscular de alta intensidad para tonificar, fortalecer y mejorar definición corporal.",
+      },
+      {
+        name: "Ultraformer MPT",
+        detail:
+          "Ultrasonido focalizado de alta precisión para tensado cutáneo, retracción y soporte de tejidos.",
+      },
+      {
+        name: "Protocolo EMFORMER",
+        detail:
+          "Combinación de Scizer + Emsculpt Neo + Ultraformer MPT para abordar grasa, músculo y flacidez de forma integral.",
+      },
+    ],
   },
   {
-    title: "Manejo de Obesidad",
-    subtitle: "Reset Estructural",
-    description: "Abordamos la obesidad no como una falta de voluntad, sino como una condición biológica. Intervenimos con prescripción de última generación para revertir el almacenamiento crónico y recuperar tu peso base sano.",
-    icon: Fingerprint,
-    colorClass: "bg-slate-100 text-slate-700",
-    linkInfo: "/programa"
+    id: "02",
+    title: "Servicio 02",
+    subtitle: "Rejuvenecimiento facial y protocolos no invasivos",
+    description:
+      "Plan médico personalizado para calidad de piel, firmeza y armonización, sin procedimientos quirúrgicos.",
+    procedures: [
+      {
+        name: "Volnewmer",
+        detail:
+          "Protocolo regenerativo no invasivo para estimular colágeno y mejorar flacidez de forma progresiva.",
+      },
+      {
+        name: "Láser de CO2",
+        detail:
+          "Tecnología para mejorar textura, poros, líneas finas y calidad global de la piel.",
+      },
+      {
+        name: "Blefaroplastia no quirúrgica con Láser de CO2",
+        detail:
+          "Abordaje de rejuvenecimiento periocular con enfoque médico y recuperación guiada.",
+      },
+      {
+        name: "Armonización genital masculina y femenina no invasiva",
+        detail:
+          "Tratamientos orientados al bienestar íntimo con evaluación clínica personalizada.",
+      },
+    ],
+  },
+];
+
+const tecnologiasDestacadas = [
+  {
+    title: "Scizer",
+    text: "Alcanza 45 °C a 75 °C en tejido adiposo profundo y permite reducción progresiva del contorno en 8 a 12 semanas.",
+    image: "/scizer.jpeg",
   },
   {
-    title: "SOP & Insulinorresistencia",
-    subtitle: "Equilibrio Hormonal",
-    description: "Estabilizamos el eje hormonal femenino metabólico. Controlando la sensibilidad cruzada a la insulina abordamos desde adentro la niebla mental, la fatiga y los descontroles de peso asociados al Síndrome de Ovario Poliquístico.",
-    icon: Hexagon,
-    colorClass: "bg-slate-100 text-slate-700",
-    linkInfo: "/programa"
-  }
+    title: "Protocolo Combinado Scizer + Emsculpt Neo",
+    text: "Scizer usa ultrasonido focalizado para reducir adiposidad localizada. Emsculpt Neo combina radiofrecuencia y energía electromagnética (HIFEM+) para construir músculo y quemar grasa simultáneamente, logrando definición y volumen muscular sin cirugía.",
+    image: "/szicer+emscul.png",
+  },
+  {
+    title: "Ultraformer MPT",
+    text: "Estimulación de colágeno y elastina en profundidad para firmeza, retracción cutánea y efecto lifting progresivo.",
+    image: "/resultadosultraformer.jpeg",
+  },
+  {
+    title: "Volnewmer",
+    text: "Protocolo regenerativo para estimular colágeno y mejorar firmeza de piel con resultados progresivos.",
+    image: "/lucirjoven.jpeg",
+  },
+  {
+    title: "Láser de CO2",
+    text: "Rejuvenecimiento cutáneo para mejorar textura, luminosidad y líneas de expresión.",
+    image: "/cportada1.png",
+  },
+  {
+    title: "Blefaroplastia No Quirúrgica con Láser de CO2",
+    text: "Tratamiento de zona periocular con enfoque no invasivo y resultados naturales.",
+    image: "/bletaforoplastia.png",
+  },
 ];
 
 export default function ServicioPage() {
+  const contacto = useContactoClinica();
+
   return (
-    <main className="bg-[#f8f9fa] text-slate-900 pt-32 pb-32 min-h-screen">
+    <main className="bg-[#f6f7fb] text-slate-900">
+      <section className="mx-auto w-full max-w-7xl px-6 pb-16 pt-16 md:px-10 md:pb-20 md:pt-24 xl:px-12">
+        <h1 className="max-w-4xl text-4xl leading-tight sm:text-5xl">
+          Medicina estética premium con evaluación médica personalizada.
+        </h1>
+        <p className="mt-7 max-w-3xl text-base leading-relaxed text-slate-600">
+          Dr. Renzo Tais, Médico Cirujano, especialista en Medicina Estética (Universidad
+          de Buenos Aires) y especialista en Nefrología. Atención en Providencia, Santiago
+          de Chile.
+        </p>
+      </section>
 
-      {/* Header Section */}
-      <section className="mx-auto w-full max-w-7xl px-5 md:px-8 lg:px-10 mb-20 lg:mb-32 flex flex-col md:flex-row md:items-end justify-between gap-8">
-        <RevealOnScroll>
-          <div className="max-w-3xl">
-            <h1 className="text-5xl md:text-6xl lg:text-[5.5rem] font-bold tracking-tight text-slate-900 leading-[1.05] mb-6">
-              Nuestros<br />
-              Tratamientos
-            </h1>
-            <p className="text-lg lg:text-xl text-slate-500 font-light max-w-lg">
-              Ciencia y precisión clínica para un manejo metabólico inteligente y sostenible.
-            </p>
-          </div>
-        </RevealOnScroll>
-
-        <RevealOnScroll delayClass="delay-200">
-          <Link
-            href="/agendaProfesionales"
-            className="inline-flex rounded-full border border-slate-900 px-8 py-3.5 text-sm md:text-base font-medium text-slate-900 transition hover:bg-slate-900 hover:text-white whitespace-nowrap"
+      <section className="mx-auto grid w-full max-w-7xl gap-7 px-6 pb-16 md:grid-cols-2 md:px-10 md:pb-20 xl:px-12">
+        {serviceBlocks.map((service) => (
+          <article
+            key={service.id}
+            className="group rounded-3xl border border-white/80 bg-white/90 p-6 sm:p-7 shadow-[0_18px_50px_-34px_rgba(15,23,42,0.45)] transition hover:-translate-y-0.5 hover:shadow-[0_26px_60px_-32px_rgba(15,23,42,0.52)]"
           >
-            Agendar Evaluación
-          </Link>
-        </RevealOnScroll>
+            <h2 className="text-2xl leading-snug text-slate-900">{service.subtitle}</h2>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">{service.description}</p>
+            <div className="mt-6 space-y-4">
+              {service.procedures.map((procedure) => (
+                <div
+                  key={procedure.name}
+                  className="rounded-2xl border border-slate-200 bg-slate-50 p-4"
+                >
+                  <h3 className="text-sm font-semibold text-slate-900">{procedure.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{procedure.detail}</p>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
       </section>
 
-      {/* Treatments Grid - Staggered layout */}
-      <section className="mx-auto grid w-full max-w-7xl gap-10 px-5 md:px-8 lg:grid-cols-3 lg:gap-14 lg:px-10 mb-32 items-start">
-        {tratamientos.map((tratamiento, index) => {
-          const Icon = tratamiento.icon;
-          // Apply a staggered offset for middle items
-          const staggerClass = index === 1 ? "lg:mt-24" : index === 2 ? "lg:mt-12" : "";
-
-          return (
-            <RevealOnScroll key={index} delayClass={`delay-${index * 100}`}>
-              <article className={`group relative flex flex-col h-full bg-transparent ${staggerClass}`}>
-                {/* Number indicator above the card mimicking the reference */}
-                <span className="text-slate-500 font-medium text-lg mb-4 block">
-                  0{index + 1}
-                </span>
-
-                {/* Visual Area - Clean soft background instead of aggressive borders */}
-                <div className={`
-                  w-full rounded-[2rem] bg-white p-16 flex items-center justify-center mb-8
-                  transition-transform duration-700 ease-out group-hover:-translate-y-3
-                `}>
-                  <div className={`inline-flex h-24 w-24 items-center justify-center rounded-3xl ${tratamiento.colorClass}`}>
-                    <Icon strokeWidth={1} className={`h-14 w-14 ${index === 1 ? 'animate-icon-beat' : 'animate-icon-bounce-slow'}`} />
-                  </div>
-                </div>
-
-                {/* Minimal Typography below */}
-                <h2 className="text-xl md:text-2xl font-medium text-slate-900 mb-2">
-                  {tratamiento.title}
-                </h2>
-                <h3 className="text-[13px] md:text-sm font-medium text-slate-400 uppercase tracking-widest mb-6">
-                  {tratamiento.subtitle}
-                </h3>
-
-                <p className="text-slate-500 font-light leading-relaxed text-[15px] mb-8">
-                  {tratamiento.description}
-                </p>
-
-                <div className="flex items-center text-slate-900 font-medium text-sm transition-all cursor-pointer w-fit border-b border-transparent group-hover:border-slate-900 pb-1">
-                  Ver detalles
-                </div>
-              </article>
-            </RevealOnScroll>
-          );
-        })}
+      <section className="mx-auto w-full max-w-7xl px-6 pb-28 md:px-10 md:pb-32 xl:px-12">
+        <h2 className="max-w-4xl text-3xl leading-tight text-slate-900 sm:text-4xl">
+          Scizer, Emsculpt Neo, Ultraformer MPT, Volnewmer, Láser de CO2 y Blefaroplastia No Quirúrgica.
+        </h2>
+        <div className="mt-10 grid gap-7 md:grid-cols-2 xl:grid-cols-3">
+          {tecnologiasDestacadas.map((item) => (
+            <article
+              key={item.title}
+              className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
+            >
+              <div className="relative aspect-[4/3]">
+                <Image src={item.image} alt={item.title} fill sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+              </div>
+              <div className="p-6">
+                <h3 className="text-lg font-semibold leading-tight text-slate-900">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
-      {/* Bottom Conversion Block - Redesigned cleanly */}
-      <section className="mx-auto w-full max-w-7xl px-5 md:px-8 lg:px-10 mt-20">
-        <RevealOnScroll>
-          <div className="flex flex-col md:flex-row gap-12 items-center justify-between rounded-[2rem] bg-white p-12 md:p-20">
-            <div className="max-w-xl">
-              <h3 className="text-4xl md:text-5xl font-medium tracking-tight text-slate-900 mb-4">
-                Transforma tu Vida Hoy.
-              </h3>
-              <p className="text-slate-500 text-lg font-light">
-                Conoce tu elegibilidad clínica resolviendo nuestro breve test metabólico.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 shrink-0">
-              <Link
-                href="/programa"
-                className="rounded-full border border-slate-900 px-8 py-3.5 text-sm md:text-base font-medium text-slate-900 transition hover:bg-slate-900 hover:text-white text-center"
-              >
-                Hacer Test Metabólico
-              </Link>
-            </div>
+      <section className="border-t border-slate-200 bg-white">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-8 px-6 py-16 md:py-20 md:flex-row md:items-center md:px-10 xl:px-12">
+          <div>
+            <h3 className="text-3xl leading-tight text-slate-900">
+              Agenda una evaluación personalizada con el Dr. Renzo Tais.
+            </h3>
           </div>
-        </RevealOnScroll>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={RUTA_AGENDAR}
+              className="rounded-full bg-slate-900 px-7 py-3 text-sm font-medium text-white transition hover:bg-slate-700"
+            >
+              Solicitar cita
+            </Link>
+            <a
+              href={contacto.whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border border-slate-300 bg-white px-7 py-3 text-sm font-medium text-slate-800 transition hover:border-slate-400"
+            >
+              WhatsApp
+            </a>
+          </div>
+        </div>
       </section>
-
     </main>
   );
 }

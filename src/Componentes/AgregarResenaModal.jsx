@@ -23,6 +23,9 @@ export default function AgregarResenaModal({ open, onClose, onSuccess }) {
     setMontado(true);
   }, []);
 
+  // Con un solo profesional no tiene sentido preguntar a quién va la reseña.
+  const unicoProfesional = profesionales.length === 1 ? profesionales[0] : null;
+
   useEffect(() => {
     if (!open) return;
     setProfesionalId("");
@@ -31,6 +34,12 @@ export default function AgregarResenaModal({ open, onClose, onSuccess }) {
     setHoverRating(0);
     setComentario("");
   }, [open]);
+
+  // Separado del reinicio: la lista de profesionales puede llegar con el modal
+  // ya abierto y no debe borrar lo que el paciente alcanzó a escribir.
+  useEffect(() => {
+    if (open && unicoProfesional) setProfesionalId(String(unicoProfesional.id_profesional));
+  }, [open, unicoProfesional]);
 
   useEffect(() => {
     if (!open) return;
@@ -124,28 +133,30 @@ export default function AgregarResenaModal({ open, onClose, onSuccess }) {
                 value={nombreCompleto}
                 onChange={(e) => setNombreCompleto(e.target.value.slice(0, 200))}
                 placeholder="Ej: Camila Rojas"
-                className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-300 outline-none transition-colors focus:border-indigo-400"
+                className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-300 outline-none transition-colors focus:border-slate-500"
               />
             </div>
 
-            <div className="space-y-1.5">
-              <label className="text-sm font-medium text-slate-700" htmlFor="profesional">
-                Profesional
-              </label>
-              <select
-                id="profesional"
-                value={profesionalId}
-                onChange={(e) => setProfesionalId(e.target.value)}
-                className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-400"
-              >
-                <option value="">Selecciona un profesional</option>
-                {profesionales.map((p) => (
-                  <option key={p.id_profesional} value={p.id_profesional}>
-                    {p.nombreProfesional}
-                  </option>
-                ))}
-              </select>
-            </div>
+            {!unicoProfesional && (
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-slate-700" htmlFor="profesional">
+                  Profesional
+                </label>
+                <select
+                  id="profesional"
+                  value={profesionalId}
+                  onChange={(e) => setProfesionalId(e.target.value)}
+                  className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition-colors focus:border-slate-500"
+                >
+                  <option value="">Selecciona un profesional</option>
+                  {profesionales.map((p) => (
+                    <option key={p.id_profesional} value={p.id_profesional}>
+                      {p.nombreProfesional}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             <div className="space-y-1.5">
               <span className="text-sm font-medium text-slate-700">Calificación</span>
@@ -181,7 +192,7 @@ export default function AgregarResenaModal({ open, onClose, onSuccess }) {
                 onChange={(e) => setComentario(e.target.value.slice(0, COMENTARIO_MAX_LARGO))}
                 rows={4}
                 placeholder="Cuéntanos cómo fue tu atención..."
-                className="w-full resize-none rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-300 outline-none transition-colors focus:border-indigo-400"
+                className="w-full resize-none rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-300 outline-none transition-colors focus:border-slate-500"
               />
               <p className="text-right text-xs text-slate-400">
                 {comentario.length}/{COMENTARIO_MAX_LARGO}
@@ -193,7 +204,7 @@ export default function AgregarResenaModal({ open, onClose, onSuccess }) {
             <button
               type="submit"
               disabled={enviando}
-              className="h-11 w-full rounded-lg bg-indigo-600 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-11 w-full rounded-full bg-slate-900 text-sm font-semibold text-white transition-colors hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {enviando ? "Enviando..." : "Enviar testimonio"}
             </button>

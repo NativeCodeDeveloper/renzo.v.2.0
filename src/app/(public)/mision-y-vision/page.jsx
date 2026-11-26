@@ -5,36 +5,42 @@ import Link from "next/link";
 
 export default function MisionVisionPage() {
   return (
-    <main className="bg-transparent text-[#fff4ee]">
-      <section className="relative overflow-hidden py-24 md:py-28">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(249,210,216,0.19),transparent_36%),radial-gradient(circle_at_80%_0%,rgba(230,185,121,0.16),transparent_42%)]" />
+    <main className="bg-white text-slate-900">
+      <section className="relative overflow-hidden bg-[#f6f7fb] py-16 md:py-24">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(148,163,184,0.2),transparent_35%),radial-gradient(circle_at_80%_0%,rgba(59,130,246,0.14),transparent_42%)]" />
 
         <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-6 md:px-10 lg:grid-cols-[1.1fr_1fr] lg:items-center xl:px-12 xl:gap-16">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#f0d8cb]/72">
-              Centro Integral ESSENZA
+            <h1 className="text-4xl leading-tight sm:text-5xl">Misión y Visión</h1>
+            <p className="mt-7 text-sm leading-relaxed text-slate-600 sm:text-base">
+              Nuestra misión es brindar conocimientos y tratamientos de medicina estética de
+              manera personalizada y de alta calidad, logrando mejorar la apariencia y el
+              bienestar de las personas, utilizando tecnologías y procedimientos avanzados,
+              en un entorno seguro, confiable y acogedor. Así, mi compromiso es brindar
+              siempre resultados naturales que realcen la belleza individual de cada
+              paciente, mejorando la autoestima y el cuidado integral de las personas.
             </p>
-            <h1 className="mt-5 text-4xl leading-tight text-[#fff1e8] sm:text-5xl">Mision y vision</h1>
-            <p className="mt-7 text-justify text-sm leading-relaxed text-[#f6e0d5]/82 sm:text-base">
-              Nuestra mision es brindar bienestar completo con un enfoque integrador que une medicina, psicologia y estetica en un solo lugar. Entregamos una atencion personalizada, profesional y cercana para acompanarte en cada etapa de tu proceso.
-            </p>
-            <p className="mt-5 max-w-2xl text-justify text-sm leading-relaxed text-[#f6e0d5]/82 sm:text-base">
-              Nuestra vision es consolidarnos como referente regional en salud y bienestar integral, impulsando resultados visibles y sostenibles que equilibren cuerpo, mente y belleza.
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+              Médico Cirujano, especialista en Medicina Estética (Universidad de Buenos
+              Aires) y especialista en Nefrología. Atención en Providencia, Santiago de
+              Chile.
             </p>
 
             <Link
               href="/contacto"
-              className="mt-10 inline-flex rounded-full border border-[#f8dcc5]/45 bg-[linear-gradient(135deg,#f7dfcc_0%,#e7b27c_100%)] px-7 py-3 text-sm font-semibold text-[#2f1a12] transition hover:brightness-105"
+              className="mt-10 inline-flex rounded-full bg-slate-900 px-7 py-3 text-sm font-medium text-white transition hover:bg-slate-700"
             >
-              Solicitar evaluacion
+              Solicitar evaluación
             </Link>
           </div>
 
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-[#f4d7c8]/18 bg-[#2a1915] shadow-[0_24px_70px_-38px_rgba(0,0,0,0.56)]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-white/70 bg-slate-100 shadow-[0_24px_70px_-38px_rgba(15,23,42,0.5)]">
             <Image
-              src="/logoagendaclinica.png"
-              alt="Mision y vision Centro Integral ESSENZA"
+              src="/dr2.png"
+              alt="Misión y visión"
               fill
+              priority
+              sizes="(min-width: 1024px) 520px, 100vw"
               className="object-cover object-center"
             />
           </div>

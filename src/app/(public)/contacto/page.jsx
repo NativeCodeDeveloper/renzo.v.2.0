@@ -1,91 +1,37 @@
 "use client";
 
-import { fetchConCarga as fetch } from "@/lib/fetchConCarga";
 import { useState } from "react";
+import { fetchConCarga as fetch } from "@/lib/fetchConCarga";
 import { toast } from "react-hot-toast";
-import { Clock3, Facebook, Globe, Instagram, Linkedin, Mail, MapPin, MessageCircle, Send, Twitter, Youtube } from "lucide-react";
+import { Clock3, Instagram, Mail, MapPin, MessageCircle, Send } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-/*
- * CONEXIÓN PENDIENTE — Página de Contacto
- * Toda la información de contacto y redes sociales viene de publicContact (src/lib/publicContact.js).
- * Una vez conectado el backend, hacer fetch de:
- *   GET /datosEmpresa/seleccionarDatosEmpresa
- * y reemplazar publicContact por los valores del objeto retornado.
- * Campos usados: address, mapsUrl, phone, whatsappUrl, email, emailUrl,
- *   instagramHandle, socials.instagram, socials.facebook, socials.linkedin,
- *   socials.twitter, socials.youtube, socials.other, socials.otherLabel
- * REGLA: cada ítem ya filtra por .filter(item => item.value) — los vacíos no se muestran.
- */
-import { publicContact } from "@/lib/publicContact";
+import { useContactoClinica } from "@/hooks/useContactoClinica";
+
+function tarjetasContacto(contacto) {
+  return [
+    { title: "Ubicación", value: contacto.direccion, href: null, icon: MapPin },
+    { title: "WhatsApp", value: contacto.whatsapp, href: contacto.whatsappUrl, icon: MessageCircle },
+    { title: "Email", value: contacto.email, href: contacto.emailUrl, icon: Mail },
+    { title: "Instagram", value: contacto.instagramHandle, href: contacto.instagramUrl, icon: Instagram },
+  ];
+}
 
 export default function ContactoPage() {
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [mensaje, setMensaje] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  const contactCards = tarjetasContacto(useContactoClinica());
   const API = process.env.NEXT_PUBLIC_API_URL;
-  const contactCards = [
-    {
-      title: "Ubicacion",
-      value: publicContact.address,
-      href: publicContact.mapsUrl || null,
-      icon: MapPin,
-    },
-    {
-      title: "WhatsApp",
-      value: publicContact.phone || publicContact.whatsappNumber,
-      href: publicContact.whatsappUrl || null,
-      icon: MessageCircle,
-    },
-    {
-      title: "Email",
-      value: publicContact.email,
-      href: publicContact.emailUrl || null,
-      icon: Mail,
-    },
-    {
-      title: "Instagram",
-      value: publicContact.instagramHandle,
-      href: publicContact.socials.instagram || null,
-      icon: Instagram,
-    },
-    {
-      title: "Facebook",
-      value: publicContact.socials.facebook ? "Facebook" : "",
-      href: publicContact.socials.facebook || null,
-      icon: Facebook,
-    },
-    {
-      title: "LinkedIn",
-      value: publicContact.socials.linkedin ? "LinkedIn" : "",
-      href: publicContact.socials.linkedin || null,
-      icon: Linkedin,
-    },
-    {
-      title: "Twitter",
-      value: publicContact.socials.twitter ? "Twitter" : "",
-      href: publicContact.socials.twitter || null,
-      icon: Twitter,
-    },
-    {
-      title: "YouTube",
-      value: publicContact.socials.youtube ? "YouTube" : "",
-      href: publicContact.socials.youtube || null,
-      icon: Youtube,
-    },
-    {
-      title: publicContact.socials.otherLabel,
-      value: publicContact.socials.other ? publicContact.socials.otherLabel : "",
-      href: publicContact.socials.other || null,
-      icon: Globe,
-    },
-  ].filter((item) => item.value || item.href);
 
   async function enviarCorreo() {
+    if (enviando) return;
+    if (!nombre.trim() || !email.trim() || !mensaje.trim()) {
+      return toast.error("Completa todos los campos para enviar tu mensaje.");
+    }
+    setEnviando(true);
     try {
-      if (!nombre || !email || !mensaje) {
-        return toast.error("Completa todos los campos para enviar tu mensaje.");
-      }
 
       const res = await fetch(`${API}/correo/contacto`, {
         method: "POST",
@@ -93,7 +39,7 @@ export default function ContactoPage() {
           Accept: "application/json",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ nombre, email, mensaje }),
+        body: JSON.stringify({ nombre: nombre.trim(), email: email.trim(), mensaje: mensaje.trim() }),
         mode: "cors",
         cache: "no-cache",
       });
@@ -115,44 +61,42 @@ export default function ContactoPage() {
     } catch (error) {
       console.error(error);
       return toast.error("Ocurrió un error inesperado. Intenta nuevamente.");
+    } finally {
+      setEnviando(false);
     }
   }
 
   return (
-    <main className="bg-slate-50 text-slate-800">
-      <section className="relative overflow-hidden py-24 md:py-28">
+    <main className="bg-[#f6f7fb] text-slate-900">
+      <section className="relative overflow-hidden py-16 md:py-24">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_10%,rgba(148,163,184,0.22),transparent_35%),radial-gradient(circle_at_88%_2%,rgba(59,130,246,0.12),transparent_42%)]" />
 
-        <div className="relative mx-auto grid w-full max-w-7xl gap-8 px-6 md:px-10 lg:grid-cols-[1fr_1.2fr] xl:px-12 xl:gap-14">
-
-          {/* Informative Aside Block */}
-          <aside className="rounded-[2.5rem] bg-slate-900 p-8 shadow-sm md:p-12 text-white relative overflow-hidden">
-            <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
-              Contáctanos
-            </p>
-            <h1 className="mt-4 text-4xl font-bold leading-tight sm:text-5xl">
-              Inicia tu evaluacion en {publicContact.companyName}.
+        <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-6 md:px-10 lg:grid-cols-[1fr_1.05fr] xl:px-12 xl:gap-14">
+          <aside className="rounded-[2rem] border border-white/80 bg-white/70 p-6 shadow-[0_24px_70px_-45px_rgba(15,23,42,0.45)] backdrop-blur sm:p-7 md:p-9">
+            <h1 className="text-4xl leading-[1.02] text-slate-900 sm:text-5xl">
+              Agenda tu evaluación con atención personalizada.
             </h1>
-            <p className="mt-6 max-w-xl text-slate-300 text-lg">
-              Nuestro equipo clínico está listo para guiarte. Indica tus datos para agendar o realizar consultas.
+            <p className="mt-6 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+              Escríbenos y te ayudaremos a resolver tus dudas sobre procedimientos,
+              evaluación inicial y tiempos estimados.
+            </p>
+            <p className="mt-3 max-w-xl text-xs leading-relaxed text-slate-500 sm:text-sm">
+              Para resguardar privacidad, la dirección exacta se entrega solo al confirmar
+              la evaluación.
             </p>
 
-            <div className="mt-12 grid gap-4 sm:grid-cols-2">
+            <div className="mt-9 grid gap-4 sm:grid-cols-2">
               {contactCards.map((item) => {
                 const Icon = item.icon;
                 const content = (
                   <>
-                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 border border-white/10">
-                      <Icon className="h-5 w-5 text-white" />
+                    <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white">
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
                       {item.title}
                     </p>
-                    <p
-                      className={[
-                        "mt-2 min-w-0 text-sm font-semibold leading-relaxed text-white",
-                        item.title === "Email" ? "break-all" : "break-words",
-                      ].join(" ")}
-                    >
+                    <p className="mt-2 break-words text-sm font-medium leading-relaxed text-slate-800">
                       {item.value}
                     </p>
                   </>
@@ -165,7 +109,7 @@ export default function ContactoPage() {
                       href={item.href}
                       target={item.href.startsWith("http") ? "_blank" : undefined}
                       rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-                      className="rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:bg-white/10"
+                      className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-slate-300"
                     >
                       {content}
                     </a>
@@ -175,7 +119,7 @@ export default function ContactoPage() {
                 return (
                   <article
                     key={item.title}
-                    className="rounded-2xl border border-white/10 bg-white/5 p-6"
+                    className="rounded-2xl border border-slate-200 bg-white p-5"
                   >
                     {content}
                   </article>
@@ -183,13 +127,13 @@ export default function ContactoPage() {
               })}
             </div>
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-6">
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
+            <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
                 Horario de atención
               </p>
-              <div className="mt-4 flex items-start gap-4 text-sm font-medium">
-                <Clock3 className="mt-0.5 h-4 w-4 text-slate-400" />
-                <div className="space-y-2 text-slate-300">
+              <div className="mt-3 flex items-start gap-3 text-sm text-slate-700">
+                <Clock3 className="mt-0.5 h-4 w-4 text-slate-500" />
+                <div className="space-y-1.5">
                   <p>Lunes a Viernes: 9:00 a 19:00</p>
                   <p>Sábado: 10:00 a 14:00</p>
                   <p>Domingo: Cerrado</p>
@@ -198,41 +142,38 @@ export default function ContactoPage() {
             </div>
           </aside>
 
-          {/* Form Block */}
-          <div className="rounded-[2.5rem] border border-slate-200 bg-white p-8 shadow-sm md:p-12">
-            <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
-              Tratamiento asistido
-            </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              Déjanos tu mensaje.
+          <div className="rounded-[2rem] border border-white/80 bg-white p-6 shadow-[0_24px_70px_-45px_rgba(15,23,42,0.45)] sm:p-7 md:p-9">
+            <h2 className="text-3xl leading-tight text-slate-900 sm:text-4xl">
+              Cuéntanos tu caso y te responderemos a la brevedad.
             </h2>
-            <p className="mt-3 text-base text-slate-500">
-              Un especialista se pondrá en contacto a la brevedad.
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+              Si prefieres, indícanos en tu mensaje si quieres respuesta por WhatsApp o
+              llamada telefónica.
             </p>
 
             <form
-              className="mt-10 space-y-6"
+              className="mt-8 space-y-6"
               onSubmit={(e) => {
                 e.preventDefault();
                 enviarCorreo();
               }}
             >
-              <div className="space-y-3">
-                <label htmlFor="nombre" className="text-sm font-bold text-slate-700">
-                  Nombre completo
+              <div className="space-y-2">
+                <label htmlFor="nombre" className="text-sm font-medium text-slate-700">
+                  Nombre
                 </label>
                 <Input
                   id="nombre"
                   value={nombre}
                   onChange={(e) => setNombre(e.target.value)}
-                  placeholder="Ej: Camila Perez"
-                  className="h-12 rounded-xl border-slate-200 bg-slate-50 text-slate-900 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+                  placeholder="Ej: Camila Pérez"
+                  className="h-11 rounded-xl border-slate-300 bg-white"
                 />
               </div>
 
-              <div className="space-y-3">
-                <label htmlFor="email" className="text-sm font-bold text-slate-700">
-                  Email de contacto
+              <div className="space-y-2">
+                <label htmlFor="email" className="text-sm font-medium text-slate-700">
+                  Email
                 </label>
                 <Input
                   id="email"
@@ -240,34 +181,34 @@ export default function ContactoPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Ej: correo@ejemplo.com"
-                  className="h-12 rounded-xl border-slate-200 bg-slate-50 text-slate-900 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+                  className="h-11 rounded-xl border-slate-300 bg-white"
                 />
               </div>
 
-              <div className="space-y-3">
-                <label htmlFor="mensaje" className="text-sm font-bold text-slate-700">
-                  ¿Cómo podemos ayudarte?
+              <div className="space-y-2">
+                <label htmlFor="mensaje" className="text-sm font-medium text-slate-700">
+                  Mensaje
                 </label>
                 <Textarea
                   id="mensaje"
                   value={mensaje}
                   onChange={(e) => setMensaje(e.target.value)}
-                  placeholder="Escribe tu consulta médica..."
-                  className="min-h-[160px] rounded-xl border-slate-200 bg-slate-50 text-slate-900 focus-visible:ring-slate-900 focus-visible:ring-offset-2 resize-none"
+                  placeholder="Escribe tu consulta..."
+                  className="min-h-[150px] rounded-xl border-slate-300 bg-white"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-4 text-sm font-bold text-white transition hover:bg-slate-800 hover:scale-105"
+                disabled={enviando}
+                className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-7 py-3 text-sm font-medium text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Enviar mi solicitud
+                {enviando ? "Enviando..." : "Enviar mensaje"}
                 <Send className="h-4 w-4" />
               </button>
             </form>
           </div>
         </div>
-
       </section>
     </main>
   );

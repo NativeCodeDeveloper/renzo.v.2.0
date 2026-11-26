@@ -1,5 +1,5 @@
 import Link from "next/link";
-import FooterPremiumMedico from "@/Componentes/Footer";
+import FooterPremiumMedico from "@/Componentes/FooterRenzo";
 //mejora
 export default function FooterPreviewPage() {
   return (
