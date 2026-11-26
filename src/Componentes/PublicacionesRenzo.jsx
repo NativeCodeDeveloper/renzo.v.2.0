@@ -86,7 +86,7 @@ export default function PublicacionesRenzo() {
   return (
     <section
       id="publicaciones"
-      className="scroll-mt-[96px] bg-[#f3f5f9] py-20 md:scroll-mt-[108px] md:py-24"
+      className="scroll-mt-[96px] bg-white py-20 md:scroll-mt-[108px] md:py-24"
     >
       <div className="mx-auto w-full max-w-7xl px-6 md:px-10 xl:px-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
@@ -139,13 +139,13 @@ export default function PublicacionesRenzo() {
             ? [1, 2, 3].map((n) => (
                 <div
                   key={n}
-                  className="h-[380px] w-[85%] shrink-0 animate-pulse rounded-3xl border border-slate-200 bg-white sm:w-[340px]"
+                  className="h-[380px] w-[85%] shrink-0 animate-pulse rounded-3xl border border-slate-200 bg-slate-100 sm:w-[340px]"
                 />
               ))
             : publicaciones.map((p) => (
                 <article
                   key={p.id}
-                  className="flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm sm:w-[340px]"
+                  className="flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-slate-200 bg-[#f8fafc] shadow-sm sm:w-[340px]"
                 >
                   <div className="relative aspect-[4/3] bg-slate-100">
                     {p.imagen ? (

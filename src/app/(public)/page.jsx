@@ -12,10 +12,10 @@ export default function Home() {
       <Seccion1 />
       {/* Servicios: "Tratamientos Destacados" del dashboard */}
       <Seccion2 />
-      {/* Publicaciones: "Publicaciones Web" del dashboard */}
-      <PublicacionesRenzo />
       <ResenasRenzo />
       <Seccion3 />
+      {/* Publicaciones: "Publicaciones Web" del dashboard */}
+      <PublicacionesRenzo />
     </main>
   );
 }

@@ -12,9 +12,9 @@ const navItems = [
   { titulo: "Inicio", href: "/#inicio" },
   { titulo: "Doctor", href: "/#doctor" },
   { titulo: "Procedimientos", href: "/#procedimientos" },
-  { titulo: "Publicaciones", href: "/#publicaciones" },
   { titulo: "Testimonios", href: "/#testimonios" },
   { titulo: "Ultraformer", href: "/#ultraformer" },
+  { titulo: "Publicaciones", href: "/#publicaciones" },
   { titulo: "Contacto", href: "/#footer" },
 ];
 
