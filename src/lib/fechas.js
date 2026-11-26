@@ -88,6 +88,23 @@ export function hoyCivil(zona = ZONA_CLINICA) {
   return `${valor("year")}-${valor("month")}-${valor("day")}`;
 }
 
+/**
+ * Minutos transcurridos desde la medianoche, ahora, en la zona de la clinica.
+ * Sirve para descartar las horas del dia de hoy que ya pasaron sin depender
+ * del reloj ni de la zona del equipo del paciente.
+ */
+export function minutosAhoraCivil(zona = ZONA_CLINICA) {
+  const partes = new Intl.DateTimeFormat("en-US", {
+    timeZone: zona,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date());
+
+  const valor = (tipo) => Number(partes.find((p) => p.type === tipo)?.value ?? 0);
+  return valor("hour") * 60 + valor("minute");
+}
+
 /** "AAAA-MM" de una fecha civil; cadena vacia si no es legible. */
 export function claveMesCivil(valor) {
   const p = partesFechaCivil(valor);

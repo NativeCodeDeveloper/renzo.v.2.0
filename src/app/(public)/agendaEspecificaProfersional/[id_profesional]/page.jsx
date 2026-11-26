@@ -6,6 +6,7 @@ import Link from "next/link";
 import ShadcnButton2 from "@/Componentes/shadcnButton2";
 import {toast} from "react-hot-toast";
 import {useParams, useRouter} from "next/navigation";
+import {hoyCivil, minutosAhoraCivil} from "@/lib/fechas";
 
 /* ─────────────────────────────────────────────
    UTILIDADES PURAS (sin dependencias de React)rr add
@@ -45,7 +46,11 @@ export default function CalendarioMensualHoras() {
     const [nombreProfesional, setNombreProfesional] = useState("");
 
     /* ── Navegación de mes y fecha seleccionada ── */
-    const [mesActual, setMesActual] = useState(new Date());
+    // Mes inicial: el de hoy en la zona de la clínica, no el del reloj del equipo.
+    const [mesActual, setMesActual] = useState(() => {
+        const [anio, mes] = hoyCivil().split("-").map(Number);
+        return new Date(anio, mes - 1, 1);
+    });
     const [fechaSeleccionada, setFechaSeleccionada] = useState(null);
 
     /*
@@ -423,10 +428,8 @@ export default function CalendarioMensualHoras() {
 
     /** Selección de un día del calendario */
     function seleccionarFecha(fecha) {
-        const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-        // fecha-ok: `fecha` ya es un Date del calendario, aqui solo se clona.
-        const dia = new Date(fecha); dia.setHours(0, 0, 0, 0);
-        if (dia < hoy) { toast.error("No puedes agendar en fechas pasadas"); return; }
+        // Las claves "AAAA-MM-DD" se comparan como texto (ver CLAUDE.md).
+        if (formatDateToYMD(fecha) < hoyCivil()) { toast.error("No puedes agendar en fechas pasadas"); return; }
         setFechaSeleccionada(fecha);
         const ymd = formatDateToYMD(fecha);
         if (horaInicio) {
@@ -442,12 +445,9 @@ export default function CalendarioMensualHoras() {
     function seleccionarHora(hora) {
         // Bloquear horas pasadas si el día seleccionado es hoy
         if (fechaSeleccionada) {
-            // fecha-ok: `fechaSeleccionada` ya es un Date del calendario, aqui solo se clona.
-            const hoy = new Date(); const dia = new Date(fechaSeleccionada);
-            hoy.setHours(0,0,0,0); dia.setHours(0,0,0,0);
-            if (dia.getTime() === hoy.getTime()) {
-                const ahora = new Date();
-                if (toMinutes(hora) < ahora.getHours() * 60 + ahora.getMinutes()) {
+            // "Hoy" y "ahora" en la zona de la clínica.
+            if (formatDateToYMD(fechaSeleccionada) === hoyCivil()) {
+                if (toMinutes(hora) < minutosAhoraCivil()) {
                     toast.error("No puedes agendar una hora que ya pasó");
                     return;
                 }
@@ -515,13 +515,9 @@ export default function CalendarioMensualHoras() {
         if (pagoEnCursoSlots.has(s.start)) return false; // Pago en curso
         // Ocultar horas pasadas si es hoy
         if (fechaSeleccionada) {
-            // fecha-ok: `fechaSeleccionada` ya es un Date del calendario, aqui solo se clona.
-            const hoy = new Date(); const dia = new Date(fechaSeleccionada);
-            hoy.setHours(0,0,0,0); dia.setHours(0,0,0,0);
-            if (dia.getTime() === hoy.getTime()) {
-                const ahora = new Date();
-                if (toMinutes(s.start) < ahora.getHours() * 60 + ahora.getMinutes()) return false;
-            }
+            // "Hoy" y "ahora" en la zona de la clínica.
+            if (formatDateToYMD(fechaSeleccionada) === hoyCivil() &&
+                toMinutes(s.start) < minutosAhoraCivil()) return false;
         }
         return true;
     });
@@ -719,9 +715,7 @@ export default function CalendarioMensualHoras() {
                             ))}
                             {dias.map((dia, i) => {
                                 if (!dia) return <div key={i}/>;
-                                const hoy = new Date(); hoy.setHours(0,0,0,0);
-                                const d   = new Date(dia); d.setHours(0,0,0,0);
-                                const pasado   = d < hoy;
+                                const pasado   = formatDateToYMD(dia) < hoyCivil();
                                 const bloqueado= diasBloqueados.has(formatDateToYMD(dia));
                                 const disabled = pasado || bloqueado;
                                 const selected = fechaSeleccionada?.toDateString() === dia.toDateString();
