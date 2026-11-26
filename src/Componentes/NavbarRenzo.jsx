@@ -15,7 +15,7 @@ const navItems = [
   { titulo: "Testimonios", href: "/#testimonios" },
   { titulo: "Ultraformer", href: "/#ultraformer" },
   { titulo: "Publicaciones", href: "/#publicaciones" },
-  { titulo: "Contacto", href: "/#footer" },
+  { titulo: "Contacto", href: "/contacto" },
 ];
 
 export default function NavbarRenzo() {
